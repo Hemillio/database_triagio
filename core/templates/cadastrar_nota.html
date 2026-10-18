@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Emitir Nota Fiscal - Triagio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-5">
+    <h2>Emitir Nova Nota Fiscal</h2>
+    <form method="POST" class="mt-4 shadow p-4 bg-white rounded">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label class="form-label">Ordem de Serviço Referente:</label>
+            <select name="id_os" class="form-select" required>
+                {% for os in ordens %}
+                    <option value="{{ os.id_os }}">OS #{{ os.id_os }} - Veículo ID {{ os.id_veiculo }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Número da NF (Serial):</label>
+            <input type="text" name="numero_nf" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Valor dos Impostos (R$):</label>
+            <input type="number" step="0.01" name="valor_impostos" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Valor Líquido (R$):</label>
+            <input type="number" step="0.01" name="valor_liquido" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg">Salvar Nota Fiscal</button>
+        <a href="{% url 'listar_notas' %}" class="btn btn-secondary btn-lg">Cancelar</a>
+    </form>
+</body>
+</html>

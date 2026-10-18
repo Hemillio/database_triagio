@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Cliente</title>
+</head>
+<body style="font-family: Arial; margin: 40px;">
+    <h2>Editar Cliente (ID: {{ cliente.id_cliente }})</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <label>Nome:</label><br><input type="text" name="nome" value="{{ cliente.nome }}" required><br><br>
+        <label>CPF/CNPJ:</label><br><input type="text" name="cpf_cnpj" value="{{ cliente.cpf_cnpj }}" required><br><br>
+        <label>Telefone:</label><br><input type="text" name="telefone" value="{{ cliente.telefone }}" required><br><br>
+        <label>E-mail:</label><br><input type="email" name="email" value="{{ cliente.email }}"><br><br>
+        <label>Endereço:</label><br><input type="text" name="endereco" value="{{ cliente.endereco }}"><br><br>
+        <button type="submit" style="padding: 10px 15px; background: #ffc107; color: black; border: none; font-weight: bold;">Salvar Alterações</button>
+    </form>
+    <br>
+    <a href="/clientes/">Voltar para a lista</a>
+</body>
+</html>
