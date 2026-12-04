@@ -1,16 +1,9 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <title>Notas Fiscais - Triagio</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="container mt-5">
-    <h2>Notas Fiscais Emitidas</h2>
-    <a href="{% url 'cadastrar_nota' %}" class="btn btn-success mb-3">Emitir Nova NF</a>
-    <a href="{% url 'home' %}" class="btn btn-secondary mb-3">Voltar ao Painel</a>
-
-    <table class="table table-striped">
+{% extends "base.html" %}
+{% block title %}Notas fiscais{% endblock %}
+{% block content %}
+<header class="page-head"><h1>Notas fiscais</h1><a class="button" href="{% url 'cadastrar_nota' %}">+ Emitir nota fiscal</a></header>
+<div class="panel scroll">
+<table>
         <thead>
             <tr>
                 <th>ID Nota</th>
@@ -30,12 +23,15 @@
                 <td>R$ {{ nf.valor_impostos|stringformat:'.2f' }}</td>
                 <td>R$ {{ nf.valor_liquido|stringformat:'.2f' }}</td>
                 <td>
-                    <a href="{% url 'editar_nota' nf.id_nota %}" class="btn btn-primary btn-sm">Editar</a>
-                    <a href="{% url 'deletar_nota' nf.id_nota %}" class="btn btn-danger btn-sm" onclick="return confirm('Tem certeza que deseja excluir esta Nota Fiscal?');">Excluir</a>
+                    <a href="{% url 'editar_nota' nf.id_nota %}" class="action">Editar</a>
+                    <a href="{% url 'deletar_nota' nf.id_nota %}" class="action danger" onclick="return confirm('Tem certeza que deseja excluir esta Nota Fiscal?');">Excluir</a>
                 </td>
             </tr>
+            {% empty %}
+            <tr><td class="empty" colspan="6">Nenhum registro cadastrado.</td></tr>
             {% endfor %}
         </tbody>
     </table>
-</body>
-</html>
+</div>
+{% endblock %}
+

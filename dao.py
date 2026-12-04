@@ -321,6 +321,21 @@ class EstoqueDAO(ConexaoBD):
 
 # DAOs TRANSACIONAIS (INSERIR E BUSCAR)
 class OrdemServicoDAO(ConexaoBD):
+    def buscar_recentes(self):
+        conn = self.conectar()
+        try:
+            cursor = conn.cursor()
+            cursor.execute("""
+                SELECT os.id_os, v.modelo, v.placa, os.data_abertura, os.status
+                FROM ordem_servico AS os
+                JOIN veiculo AS v ON v.id_veiculo = os.id_veiculo
+                ORDER BY os.data_abertura DESC NULLS LAST, os.id_os DESC
+                LIMIT 5
+            """)
+            return cursor.fetchall()
+        finally:
+            conn.close()
+
     def inserir(self, os, lista_ids_mecanicos):
         conn = self.conectar()
         cursor = conn.cursor()

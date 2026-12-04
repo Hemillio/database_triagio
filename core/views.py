@@ -1,11 +1,16 @@
 from django.shortcuts import render, redirect
 from datetime import date
+from pyodbc import Error as DatabaseError
 from domain import Cliente, Veiculo, Estoque, OrdemServico, NotaFiscal
 from dao import ClienteDAO, VeiculoDAO, EstoqueDAO, OrdemServicoDAO, OficinaDAO, MecanicoDAO, NotaFiscalDAO
 
 
 def pagina_inicial(request):
-    return render(request, 'index.html')
+    try:
+        recentes = OrdemServicoDAO().buscar_recentes()
+    except DatabaseError:
+        return render(request, 'index.html', {'falha_consulta': True})
+    return render(request, 'index.html', {'recentes': recentes})
 
 
 

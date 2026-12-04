@@ -1,16 +1,9 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <title>Estoque de Peças - Triagio</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="container mt-5">
-    <h2>Estoque de Peças e Serviços</h2>
-    <a href="{% url 'cadastrar_peca' %}" class="btn btn-success mb-3">Nova Peça</a>
-    <a href="{% url 'home' %}" class="btn btn-secondary mb-3">Voltar ao Painel</a>
-
-    <table class="table table-striped">
+{% extends "base.html" %}
+{% block title %}Estoque{% endblock %}
+{% block content %}
+<header class="page-head"><h1>Estoque</h1><a class="button" href="{% url 'cadastrar_peca' %}">+ Cadastrar peça</a></header>
+<div class="panel scroll">
+<table>
         <thead>
             <tr>
                 <th>ID</th>
@@ -28,12 +21,15 @@
                 <td>{{ p.quantidade_disponivel }}</td>
                 <td>R$ {{ p.valor_unitario|stringformat:'.2f' }}</td>
                 <td>
-                    <a href="{% url 'editar_peca' p.id_peca %}" class="btn btn-primary btn-sm">Editar</a>
-                    <a href="{% url 'deletar_peca' p.id_peca %}" class="btn btn-danger btn-sm" onclick="return confirm('Tem certeza que deseja excluir esta peça?');">Excluir</a>
+                    <a href="{% url 'editar_peca' p.id_peca %}" class="action">Editar</a>
+                    <a href="{% url 'deletar_peca' p.id_peca %}" class="action danger" onclick="return confirm('Tem certeza que deseja excluir esta peça?');">Excluir</a>
                 </td>
             </tr>
+            {% empty %}
+            <tr><td class="empty" colspan="5">Nenhum registro cadastrado.</td></tr>
             {% endfor %}
         </tbody>
     </table>
-</body>
-</html>
+</div>
+{% endblock %}
+

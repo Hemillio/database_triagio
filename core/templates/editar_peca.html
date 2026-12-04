@@ -1,28 +1,26 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <title>Editar Peça - Triagio</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="container mt-5">
-    <h2>Editar Peça #{{ peca.id_peca }}</h2>
-    <form method="POST" class="mt-4 shadow p-4 bg-white rounded">
-        {% csrf_token %}
-        <div class="mb-3">
-            <label class="form-label">Nome da Peça:</label>
-            <input type="text" name="nome_peca" class="form-control" value="{{ peca.nome_peca }}" required>
-        </div>
-        <div class="mb-3">
-            <label class="form-label">Quantidade Disponível:</label>
-            <input type="number" name="quantidade_disponivel" class="form-control" value="{{ peca.quantidade_disponivel }}" required>
-        </div>
-        <div class="mb-3">
-            <label class="form-label">Valor Unitário (R$):</label>
-            <input type="number" step="0.01" name="valor_unitario" class="form-control" value="{{ peca.valor_unitario|stringformat:'.2f' }}" required>
-        </div>
-        <button type="submit" class="btn btn-primary btn-lg">Salvar Alterações</button>
-        <a href="{% url 'listar_estoque' %}" class="btn btn-secondary btn-lg">Cancelar</a>
-    </form>
-</body>
-</html>
+{% extends "base.html" %}
+{% block title %}Editar peça{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'listar_estoque' %}">← Estoque</a>
+<header class="page-head"><h1>Editar peça</h1></header>
+<form class="editor" method="post">
+  {% csrf_token %}
+  {% if erro %}<p class="error" role="alert">{{ erro }}</p>{% endif %}
+  <div class="fields">
+    <div class="field">
+      <label for="id_nome_peca">Nome da Peça</label>
+      <input type="text" id="id_nome_peca" name="nome_peca" value="{{ peca.nome_peca }}" required>
+    </div>
+    <div class="field">
+      <label for="id_quantidade_disponivel">Quantidade Disponível</label>
+      <input type="number" id="id_quantidade_disponivel" name="quantidade_disponivel" value="{{ peca.quantidade_disponivel }}" required>
+    </div>
+    <div class="field">
+      <label for="id_valor_unitario">Valor Unitário (R$)</label>
+      <input type="number" step="0.01" id="id_valor_unitario" name="valor_unitario" value="{{ peca.valor_unitario|stringformat:'.2f' }}" required>
+    </div>
+  </div>
+  <div class="form-actions"><a href="{% url 'listar_estoque' %}">Cancelar</a><button class="button" type="submit">Salvar alterações</button></div>
+</form>
+{% endblock %}
+

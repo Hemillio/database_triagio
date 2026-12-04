@@ -1,36 +1,34 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <title>Emitir Nota Fiscal - Triagio</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="container mt-5">
-    <h2>Emitir Nova Nota Fiscal</h2>
-    <form method="POST" class="mt-4 shadow p-4 bg-white rounded">
-        {% csrf_token %}
-        <div class="mb-3">
-            <label class="form-label">Ordem de Serviço Referente:</label>
-            <select name="id_os" class="form-select" required>
+{% extends "base.html" %}
+{% block title %}Emitir nota fiscal{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'listar_notas' %}">← Notas fiscais</a>
+<header class="page-head"><h1>Emitir nota fiscal</h1></header>
+<form class="editor" method="post">
+  {% csrf_token %}
+  {% if erro %}<p class="error" role="alert">{{ erro }}</p>{% endif %}
+  <div class="fields">
+    <div class="field">
+      <label for="id_id_os">Ordem de Serviço Referente</label>
+      <select id="id_id_os" name="id_os" required>
                 {% for os in ordens %}
                     <option value="{{ os.id_os }}">OS #{{ os.id_os }} - Veículo ID {{ os.id_veiculo }}</option>
                 {% endfor %}
             </select>
-        </div>
-        <div class="mb-3">
-            <label class="form-label">Número da NF (Serial):</label>
-            <input type="text" name="numero_nf" class="form-control" required>
-        </div>
-        <div class="mb-3">
-            <label class="form-label">Valor dos Impostos (R$):</label>
-            <input type="number" step="0.01" name="valor_impostos" class="form-control" required>
-        </div>
-        <div class="mb-3">
-            <label class="form-label">Valor Líquido (R$):</label>
-            <input type="number" step="0.01" name="valor_liquido" class="form-control" required>
-        </div>
-        <button type="submit" class="btn btn-primary btn-lg">Salvar Nota Fiscal</button>
-        <a href="{% url 'listar_notas' %}" class="btn btn-secondary btn-lg">Cancelar</a>
-    </form>
-</body>
-</html>
+    </div>
+    <div class="field">
+      <label for="id_numero_nf">Número da NF (Serial)</label>
+      <input type="text" id="id_numero_nf" name="numero_nf" required>
+    </div>
+    <div class="field">
+      <label for="id_valor_impostos">Valor dos Impostos (R$)</label>
+      <input type="number" step="0.01" id="id_valor_impostos" name="valor_impostos" required>
+    </div>
+    <div class="field">
+      <label for="id_valor_liquido">Valor Líquido (R$)</label>
+      <input type="number" step="0.01" id="id_valor_liquido" name="valor_liquido" required>
+    </div>
+  </div>
+  <div class="form-actions"><a href="{% url 'listar_notas' %}">Cancelar</a><button class="button" type="submit">Emitir nota fiscal</button></div>
+</form>
+{% endblock %}
+
