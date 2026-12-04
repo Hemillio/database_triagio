@@ -2,6 +2,26 @@
 {% block title %}Clientes{% endblock %}
 {% block content %}
 <header class="page-head"><h1>Clientes</h1><a class="button" href="{% url 'cadastrar_cliente' %}">+ Cadastrar cliente</a></header>
+<form method="get" class="busca-clientes" role="search">
+  <div>
+    <label for="busca-nome">Buscar por nome</label>
+    <input type="search" id="busca-nome" name="nome" value="{{ nome }}" placeholder="Parte do nome do cliente">
+  </div>
+  <button class="button" type="submit">Buscar</button>
+  <div>
+    <label for="ordem">Ordenar por</label>
+    <select id="ordem" name="ordem">
+      <option value="id" {% if ordem == 'id' %}selected{% endif %}>Cadastro (ID)</option>
+      <option value="nome_asc" {% if ordem == 'nome_asc' %}selected{% endif %}>Nome (A → Z)</option>
+      <option value="nome_desc" {% if ordem == 'nome_desc' %}selected{% endif %}>Nome (Z → A)</option>
+    </select>
+  </div>
+  <div class="check">
+    <input type="checkbox" id="com-veiculos" name="com_veiculos" value="1" {% if com_veiculos %}checked{% endif %}>
+    <label for="com-veiculos">Somente com veículos</label>
+  </div>
+  {% if nome or com_veiculos or ordem != 'id' %}<a href="{% url 'listar_clientes' %}">Limpar filtros</a>{% endif %}
+</form>
 <div class="panel scroll">
 <table>
         <thead>
@@ -28,7 +48,7 @@
                 </td>
             </tr>
             {% empty %}
-            <tr><td class="empty" colspan="6">Nenhum registro cadastrado.</td></tr>
+            <tr><td class="empty" colspan="6">{% if nome or com_veiculos %}Nenhum cliente encontrado para os filtros aplicados.{% else %}Nenhum registro cadastrado.{% endif %}</td></tr>
             {% endfor %}
         </tbody>
     </table>

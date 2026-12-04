@@ -9,15 +9,15 @@
   <div class="fields">
     <div class="field">
       <label for="id_nome_peca">Nome da Peça</label>
-      <input type="text" id="id_nome_peca" name="nome_peca" required>
+      <input type="text" id="id_nome_peca" name="nome_peca" value="{{ dados.nome_peca }}" required>
     </div>
     <div class="field">
       <label for="id_quantidade_disponivel">Quantidade Disponível</label>
-      <input type="number" id="id_quantidade_disponivel" name="quantidade_disponivel" required>
+      <input type="number" id="id_quantidade_disponivel" name="quantidade_disponivel" value="{{ dados.quantidade_disponivel }}" required>
     </div>
     <div class="field">
       <label for="id_valor_unitario">Valor Unitário (R$)</label>
-      <input type="number" step="0.01" id="id_valor_unitario" name="valor_unitario" required>
+      <input type="number" step="0.01" id="id_valor_unitario" name="valor_unitario" value="{{ dados.valor_unitario }}" required>
     </div>
   </div>
   <div class="form-actions"><a href="{% url 'listar_estoque' %}">Cancelar</a><button class="button" type="submit">Cadastrar peça</button></div>

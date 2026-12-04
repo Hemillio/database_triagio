@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Relatórios{% endblock %}
+{% block content %}
+<header class="page-head"><h1>Relatórios gerenciais</h1></header>
+
+<section class="panel">
+  <h2>Especialidades da equipe</h2>
+  <p class="nota">Especialidades dos mecânicos, sem repetições.</p>
+  <ul class="lista-simples">
+    {% for e in especialidades %}<li>{{ e }}</li>{% empty %}<li>Nenhuma especialidade cadastrada.</li>{% endfor %}
+  </ul>
+</section>
+
+<section class="panel scroll">
+  <h2>Regras de integridade do banco</h2>
+  <p class="nota">Verificadas agora no catálogo do PostgreSQL.</p>
+  <table>
+    <thead><tr><th>Regra</th><th>Onde atua</th><th>Situação</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Estoque não pode ser negativo</td><td>Estoque (CHECK <code>chk_estoque_positivo</code>)</td>
+        <td>{% if regras.check %}<span class="ok">Ativa</span> — {{ regras.check }}{% else %}<span class="pendente">Não encontrada</span>{% endif %}</td>
+      </tr>
+      <tr>
+        <td>Valor líquido da nota não pode ser negativo</td><td>Notas fiscais (TRIGGER <code>trg_nf</code>)</td>
+        <td>{% if regras.trigger %}<span class="ok">Ativo</span> — {% if regras.trigger_update %}cadastro e edição{% else %}somente cadastro{% endif %}{% else %}<span class="pendente">Não encontrado</span>{% endif %}</td>
+      </tr>
+      <tr>
+        <td>Regras que envolvem várias tabelas (ASSERTION)</td><td>—</td>
+        <td>O PostgreSQL não implementa <code>CREATE ASSERTION</code>. Essas regras são aplicadas com triggers ou na camada de negócio.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+{% endblock %}

@@ -1,7 +1,11 @@
 {% extends "base.html" %}
+{% load formatos %}
 {% block title %}Notas fiscais{% endblock %}
 {% block content %}
 <header class="page-head"><h1>Notas fiscais</h1><a class="button" href="{% url 'cadastrar_nota' %}">+ Emitir nota fiscal</a></header>
+<div class="stats">
+  <div class="stat"><span>Faturamento líquido total</span><strong>{{ faturamento_total|brl }}</strong></div>
+</div>
 <div class="panel scroll">
 <table>
         <thead>
@@ -20,8 +24,8 @@
                 <td class="fw-bold">#{{ nf.id_nota }}</td>
                 <td>OS #{{ nf.id_os }}</td>
                 <td>{{ nf.numero_nf }}</td>
-                <td>R$ {{ nf.valor_impostos|stringformat:'.2f' }}</td>
-                <td>R$ {{ nf.valor_liquido|stringformat:'.2f' }}</td>
+                <td>{{ nf.valor_impostos|brl }}</td>
+                <td>{{ nf.valor_liquido|brl }}</td>
                 <td>
                     <a href="{% url 'editar_nota' nf.id_nota %}" class="action">Editar</a>
                     <a href="{% url 'deletar_nota' nf.id_nota %}" class="action danger" onclick="return confirm('Tem certeza que deseja excluir esta Nota Fiscal?');">Excluir</a>
