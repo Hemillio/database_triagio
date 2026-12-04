@@ -11,21 +11,21 @@
       <label for="id_id_os">Ordem de Serviço Referente</label>
       <select id="id_id_os" name="id_os" required>
                 {% for os in ordens %}
-                    <option value="{{ os.id_os }}">OS #{{ os.id_os }} - Veículo ID {{ os.id_veiculo }}</option>
+                    <option value="{{ os.id_os }}" {% if dados.id_os == os.id_os|stringformat:"s" %}selected{% endif %}>OS #{{ os.id_os }} - Veículo ID {{ os.id_veiculo }}</option>
                 {% endfor %}
             </select>
     </div>
     <div class="field">
       <label for="id_numero_nf">Número da NF (Serial)</label>
-      <input type="text" id="id_numero_nf" name="numero_nf" required>
+      <input type="text" id="id_numero_nf" name="numero_nf" value="{{ dados.numero_nf }}" required>
     </div>
     <div class="field">
       <label for="id_valor_impostos">Valor dos Impostos (R$)</label>
-      <input type="number" step="0.01" id="id_valor_impostos" name="valor_impostos" required>
+      <input type="number" step="0.01" id="id_valor_impostos" name="valor_impostos" value="{{ dados.valor_impostos }}" required>
     </div>
     <div class="field">
       <label for="id_valor_liquido">Valor Líquido (R$)</label>
-      <input type="number" step="0.01" id="id_valor_liquido" name="valor_liquido" required>
+      <input type="number" step="0.01" id="id_valor_liquido" name="valor_liquido" value="{{ dados.valor_liquido }}" required>
     </div>
   </div>
   <div class="form-actions"><a href="{% url 'listar_notas' %}">Cancelar</a><button class="button" type="submit">Emitir nota fiscal</button></div>

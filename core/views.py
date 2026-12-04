@@ -3,6 +3,8 @@ from datetime import date
 from pyodbc import Error as DatabaseError
 from domain import Cliente, Veiculo, Estoque, OrdemServico, NotaFiscal
 from dao import ClienteDAO, VeiculoDAO, EstoqueDAO, OrdemServicoDAO, OficinaDAO, MecanicoDAO, NotaFiscalDAO
+from services import (RegraNegocioErro, ClienteService, VeiculoService, EstoqueService,
+                      NotaFiscalService, OrdemService, RelatorioService)
 
 
 def pagina_inicial(request):
@@ -16,9 +18,12 @@ def pagina_inicial(request):
 
 # CLIENTES
 def listar_clientes(request):
-    dao = ClienteDAO()
-    clientes = dao.buscar_todos()
-    return render(request, 'listar_clientes.html', {'clientes': clientes})
+    nome = request.GET.get('nome', '').strip()
+    ordem = request.GET.get('ordem', 'id')
+    com_veiculos = request.GET.get('com_veiculos') == '1'
+    clientes = ClienteService().listar(nome, ordem, com_veiculos)
+    return render(request, 'listar_clientes.html', {'clientes': clientes, 'nome': nome,
+                                                    'ordem': ordem, 'com_veiculos': com_veiculos})
 
 
 def cadastrar_cliente(request):
@@ -62,9 +67,7 @@ def deletar_cliente(request, id_cliente):
 
 # VEÍCULOS
 def listar_veiculos(request):
-    dao = VeiculoDAO()
-    veiculos = dao.buscar_todos()
-    return render(request, 'listar_veiculos.html', {'veiculos': veiculos})
+    return render(request, 'listar_veiculos.html', VeiculoService().painel())
 
 
 def cadastrar_veiculo(request):
@@ -107,9 +110,7 @@ def deletar_veiculo(request, id_veiculo):
 
 # ESTOQUE (PEÇAS)
 def listar_estoque(request):
-    dao = EstoqueDAO()
-    pecas = dao.buscar_todos()
-    return render(request, 'listar_estoque.html', {'pecas': pecas})
+    return render(request, 'listar_estoque.html', EstoqueService().painel())
 
 
 def cadastrar_peca(request):
@@ -118,8 +119,11 @@ def cadastrar_peca(request):
         quantidade = request.POST.get('quantidade_disponivel')
         valor = request.POST.get('valor_unitario')
         nova_peca = Estoque(nome_peca=nome_peca, quantidade_disponivel=int(quantidade), valor_unitario=float(valor))
-        EstoqueDAO().inserir(nova_peca)
-        return redirect('listar_estoque')
+        try:
+            EstoqueService().cadastrar(nova_peca)
+            return redirect('listar_estoque')
+        except RegraNegocioErro as e:
+            return render(request, 'cadastrar_peca.html', {'erro': str(e), 'dados': request.POST})
     return render(request, 'cadastrar_peca.html')
 
 
@@ -131,8 +135,11 @@ def editar_peca(request, id_peca):
         peca_atual.nome_peca = request.POST.get('nome_peca')
         peca_atual.quantidade_disponivel = int(request.POST.get('quantidade_disponivel'))
         peca_atual.valor_unitario = float(request.POST.get('valor_unitario'))
-        dao.atualizar(peca_atual)
-        return redirect('listar_estoque')
+        try:
+            EstoqueService().atualizar(peca_atual)
+            return redirect('listar_estoque')
+        except RegraNegocioErro as e:
+            return render(request, 'editar_peca.html', {'peca': peca_atual, 'erro': str(e)})
     return render(request, 'editar_peca.html', {'peca': peca_atual})
 
 
@@ -144,9 +151,10 @@ def deletar_peca(request, id_peca):
 
 # ORDEM DE SERVIÇO
 def listar_ordens(request):
-    dao = OrdemServicoDAO()
-    ordens = dao.buscar_todos()
-    return render(request, 'listar_ordens.html', {'ordens': ordens})
+    inicio = request.GET.get('inicio', '').strip()
+    fim = request.GET.get('fim', '').strip()
+    ordens, erro = OrdemService().listar(inicio, fim)
+    return render(request, 'listar_ordens.html', {'ordens': ordens, 'inicio': inicio, 'fim': fim, 'erro': erro})
 
 
 def cadastrar_ordem(request):
@@ -197,9 +205,7 @@ def deletar_ordem(request, id_os):
 
 # NOTAS FISCAIS
 def listar_notas(request):
-    dao = NotaFiscalDAO()
-    notas = dao.buscar_todos()
-    return render(request, 'listar_notas.html', {'notas': notas})
+    return render(request, 'listar_notas.html', NotaFiscalService().painel())
 
 
 def cadastrar_nota(request):
@@ -211,8 +217,11 @@ def cadastrar_nota(request):
         valor_liquido = request.POST.get('valor_liquido')
         nova_nf = NotaFiscal(id_os=int(id_os), numero_nf=numero_nf, valor_impostos=float(valor_impostos),
                              valor_liquido=float(valor_liquido))
-        NotaFiscalDAO().inserir(nova_nf)
-        return redirect('listar_notas')
+        try:
+            NotaFiscalService().emitir(nova_nf)
+            return redirect('listar_notas')
+        except RegraNegocioErro as e:
+            return render(request, 'cadastrar_nota.html', {'ordens': ordens, 'erro': str(e), 'dados': request.POST})
     return render(request, 'cadastrar_nota.html', {'ordens': ordens})
 
 
@@ -226,11 +235,24 @@ def editar_nota(request, id_nota):
         nota_atual.numero_nf = request.POST.get('numero_nf')
         nota_atual.valor_impostos = float(request.POST.get('valor_impostos'))
         nota_atual.valor_liquido = float(request.POST.get('valor_liquido'))
-        dao.atualizar(nota_atual)
-        return redirect('listar_notas')
+        try:
+            NotaFiscalService().atualizar(nota_atual)
+            return redirect('listar_notas')
+        except RegraNegocioErro as e:
+            return render(request, 'editar_nota.html', {'nota': nota_atual, 'ordens': ordens, 'erro': str(e)})
     return render(request, 'editar_nota.html', {'nota': nota_atual, 'ordens': ordens})
 
 
 def deletar_nota(request, id_nota):
     NotaFiscalDAO().deletar(id_nota)
     return redirect('listar_notas')
+
+
+
+# RELATÓRIOS GERENCIAIS
+def relatorios(request):
+    servico = RelatorioService()
+    return render(request, 'relatorios.html', {
+        'especialidades': servico.especialidades(),
+        'regras': servico.regras_integridade(),
+    })

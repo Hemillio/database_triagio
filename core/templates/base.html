@@ -30,6 +30,9 @@
         <a href="{% url 'listar_notas' %}" {% if '/notas/' in request.path %}aria-current="page"{% endif %}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2z M8 8h8 M8 12h8"/></svg>Notas fiscais
         </a>
+        <a href="{% url 'relatorios' %}" {% if '/relatorios/' in request.path %}aria-current="page"{% endif %}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10 M10 20V4 M16 20v-8 M22 20H2"/></svg>Relatórios
+        </a>
     </nav>
   </aside>
   <main id="conteudo">

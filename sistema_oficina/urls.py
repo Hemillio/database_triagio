@@ -6,7 +6,8 @@ from core.views import (
     listar_veiculos, cadastrar_veiculo, deletar_veiculo, editar_veiculo,
     listar_estoque, cadastrar_peca, deletar_peca, editar_peca,
     listar_ordens, cadastrar_ordem, deletar_ordem, editar_ordem,
-    listar_notas, cadastrar_nota, deletar_nota, editar_nota
+    listar_notas, cadastrar_nota, deletar_nota, editar_nota,
+    relatorios
 )
 
 urlpatterns = [
@@ -42,4 +43,7 @@ urlpatterns = [
     path('notas/nova/', cadastrar_nota, name='cadastrar_nota'),
     path('notas/deletar/<int:id_nota>/', deletar_nota, name='deletar_nota'),
     path('notas/editar/<int:id_nota>/', editar_nota, name='editar_nota'),
+
+    # Relatórios
+    path('relatorios/', relatorios, name='relatorios'),
 ]

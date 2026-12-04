@@ -2,12 +2,16 @@
 {% block title %}Veículos{% endblock %}
 {% block content %}
 <header class="page-head"><h1>Veículos</h1><a class="button" href="{% url 'cadastrar_veiculo' %}">+ Cadastrar veículo</a></header>
+<div class="stats">
+  <div class="stat"><span>Veículos cadastrados</span><strong>{{ total }}</strong></div>
+</div>
 <div class="panel scroll">
 <table>
         <thead>
             <tr>
                 <th>ID</th>
-                <th>Cliente (ID)</th>
+                <th>Proprietário</th>
+                <th>Telefone</th>
                 <th>Placa</th>
                 <th>Modelo</th>
                 <th>Marca</th>
@@ -16,24 +20,48 @@
             </tr>
         </thead>
         <tbody>
-            {% for v in veiculos %}
+            {% for id_veiculo, placa, modelo, marca, ano, id_cliente, proprietario, telefone in veiculos %}
             <tr>
-                <td>{{ v.id_veiculo }}</td>
-                <td>{{ v.id_cliente }}</td>
-                <td class="fw-bold">{{ v.placa }}</td>
-                <td>{{ v.modelo }}</td>
-                <td>{{ v.marca }}</td>
-                <td>{{ v.ano }}</td>
+                <td>{{ id_veiculo }}</td>
+                <td>{{ proprietario }}</td>
+                <td>{{ telefone }}</td>
+                <td class="fw-bold">{{ placa }}</td>
+                <td>{{ modelo }}</td>
+                <td>{{ marca }}</td>
+                <td>{{ ano }}</td>
                 <td>
-                    <a href="{% url 'editar_veiculo' v.id_veiculo %}" class="action">Editar</a>
-                    <a href="{% url 'deletar_veiculo' v.id_veiculo %}" class="action danger" onclick="return confirm('Tem certeza que deseja excluir este veículo?');">Excluir</a>
+                    <a href="{% url 'editar_veiculo' id_veiculo %}" class="action">Editar</a>
+                    <a href="{% url 'deletar_veiculo' id_veiculo %}" class="action danger" onclick="return confirm('Tem certeza que deseja excluir este veículo?');">Excluir</a>
                 </td>
             </tr>
             {% empty %}
-            <tr><td class="empty" colspan="7">Nenhum registro cadastrado.</td></tr>
+            <tr><td class="empty" colspan="8">Nenhum registro cadastrado.</td></tr>
             {% endfor %}
         </tbody>
     </table>
 </div>
+<div class="grid-2">
+  <section class="panel scroll">
+    <h2>Veículos por marca</h2>
+    <p class="nota">Quantidade de veículos agrupada por marca.</p>
+    <table>
+      <thead><tr><th>Marca</th><th>Quantidade</th></tr></thead>
+      <tbody>
+        {% for marca, quantidade in por_marca %}<tr><td>{{ marca }}</td><td>{{ quantidade }}</td></tr>
+        {% empty %}<tr><td class="empty" colspan="2">Sem dados.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </section>
+  <section class="panel scroll">
+    <h2>Clientes e seus modelos</h2>
+    <p class="nota">Relação resumida entre cliente e veículo.</p>
+    <table>
+      <thead><tr><th>Cliente</th><th>Modelo</th></tr></thead>
+      <tbody>
+        {% for nome, modelo in nome_modelo %}<tr><td>{{ nome }}</td><td>{{ modelo }}</td></tr>
+        {% empty %}<tr><td class="empty" colspan="2">Sem dados.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </section>
+</div>
 {% endblock %}
-
