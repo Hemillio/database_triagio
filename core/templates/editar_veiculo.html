@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Editar veículo{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'listar_veiculos' %}">← Veículos</a>
+<header class="page-head"><h1>Editar veículo</h1></header>
+<form class="editor" method="post">
+  {% csrf_token %}
+  {% if erro %}<p class="error" role="alert">{{ erro }}</p>{% endif %}
+  <div class="fields">
+    <div class="field">
+      <label for="id_id_cliente">Cliente Proprietário</label>
+      <select id="id_id_cliente" name="id_cliente" required>
+                {% for c in clientes %}
+                    <option value="{{ c.id_cliente }}" {% if c.id_cliente == veiculo.id_cliente %}selected{% endif %}>{{ c.nome }}</option>
+                {% endfor %}
+            </select>
+    </div>
+    <div class="field">
+      <label for="id_placa">Placa</label>
+      <input type="text" id="id_placa" name="placa" required value="{{ veiculo.placa|default_if_none:'' }}">
+    </div>
+    <div class="field">
+      <label for="id_modelo">Modelo</label>
+      <input type="text" id="id_modelo" name="modelo" required value="{{ veiculo.modelo|default_if_none:'' }}">
+    </div>
+    <div class="field">
+      <label for="id_marca">Marca</label>
+      <input type="text" id="id_marca" name="marca" value="{{ veiculo.marca|default_if_none:'' }}">
+    </div>
+    <div class="field">
+      <label for="id_ano">Ano</label>
+      <input type="number" id="id_ano" name="ano" value="{{ veiculo.ano|default_if_none:'' }}">
+    </div>
+  </div>
+  <div class="form-actions"><a href="{% url 'listar_veiculos' %}">Cancelar</a><button class="button" type="submit">Salvar alterações</button></div>
+</form>
+{% endblock %}
+
